@@ -14,3 +14,5 @@ const VUES=[
  ['i9_jour','Suite Cauri, le salon'],['i9_nuit','Suite Cauri, le salon le soir'],['i10','Suite Cauri, la chambre'],['i12','Suite Cauri, le bain'],
  ['e9_jour','Le jardin et le lagon'],['e9_nuit','Le jardin et le lagon, la nuit'],['i4_jour','Le restaurant'],['i4_nuit','Le restaurant, le soir'],
  ['i3_jour','Le lounge'],['i3_nuit','Le lounge, le soir'],['i11_jour','Le bar panoramique'],['i11_nuit','Le bar panoramique, la nuit']];
+/* contact : numéro avec l'indicatif du pays, ex. '+228 90 00 00 00' ; vide = bouton caché */
+const CONTACT={mail:'engouniadon@gmail.com',tel:'+228 93 23 26 28'};

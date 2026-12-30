@@ -115,6 +115,10 @@ g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')glisse(1);if(e.key==='A
 const R=2752/1536,B={el:$('#coque2'),p:1};function pose(c){const W=innerWidth,H=innerHeight,iw=Math.max(W,H*R),ih=iw/R,cx=W/2,cy=(H-ih)/2+ih*.385,k=Math.pow(c.p,2.2);c.el.style.clipPath=c.p>=.995?'none':contour(cx,cy,ih*.33*(1+k*11),iw*.165*(1+k*15));const e=Math.min(1,W*.42/(iw*.165),H*.33/(ih*.33)),s=c.p>=.995?1:1-(1-e)*Math.pow(1-c.p,2);c.el.style.transformOrigin=`50% ${cy}px`;c.el.style.transform=s<1?`translateY(${(1-s)*14}vh) scale(${s})`:'none'}
 if(calme){$('.final .nuit').style.opacity=1}else{pose(B);addEventListener('resize',()=>pose(B));ScrollTrigger.create({trigger:'.final',start:'top top',end:'bottom bottom',onUpdate:s=>{const q=s.progress;$('.final .nuit').style.opacity=borne(q,.06,.42);B.p=1-borne(q,.52,.92);pose(B);$('#adieu').style.opacity=borne(q,.8,.92)}})}
 
+/* contact */
+{const m=$('#mail'),w=$('#wa');m.href=`mailto:${CONTACT.mail}?subject=${encodeURIComponent('Un projet')}`;m.querySelector('b').textContent=CONTACT.mail;
+ if(CONTACT.tel){w.href=`https://wa.me/${CONTACT.tel.replace(/\D/g,'')}?text=${encodeURIComponent('Bonjour, j’ai visité le site du Cauri et j’ai un projet.')}`;w.querySelector('b').textContent=CONTACT.tel;w.hidden=false}}
+
 /* en-tête et étiquette de la souris */
 let y0=0;const tons=$$('[data-ton]'),hd=$('#haut');function tete(){const y=scrollY;if(Math.abs(y-y0)>4){hd.classList.toggle('cache',y>y0&&y>innerHeight*.5);y0=y}let c=null;for(const s of tons)if(s.getBoundingClientRect().top<=40)c=s;hd.classList.toggle('clair',!c||c.dataset.ton==='clair')}addEventListener('scroll',tete,{passive:true});tete();
 const cu=$('#curseur');if(matchMedia('(hover:hover)').matches){const qx=gsap.quickTo(cu,'x',{duration:.45,ease:'power3'}),qy=gsap.quickTo(cu,'y',{duration:.45,ease:'power3'});addEventListener('pointermove',e=>{qx(e.clientX);qy(e.clientY+44);const m=e.target.closest?.('#anneau')?(Q.bas?'':'Glisser ou cliquer'):'';if(m)cu.firstElementChild.textContent=m;cu.classList.toggle('vu',!!m)})}
